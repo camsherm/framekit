@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080809" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Browse motion design references and UI interactions. Edit a template, save a frame or download the source."
+    />
+    <title>Framekit — Motion design library</title>
+    <meta property="og:title" content="Framekit — Motion design library" />
+    <meta
+      property="og:description"
+      content="Explore interactive studies, edit original films and download the source."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg?v=9d53454973a6" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=08410d084620" />
+    <link rel="stylesheet" href="browse.css?v=0bae7ea59cb4" />
+    <link rel="stylesheet" href="detail-enhancements.css?v=910c8b8c277d" />
+    <link rel="stylesheet" href="polish.css?v=169bfc934669" />
+    <link rel="stylesheet" href="filters-mobile.css?v=3dc55f6ce82d" />
+    <link rel="stylesheet" href="interactions.css?v=840bd32d761b" />
+    <link rel="stylesheet" href="explore.css?v=2958f532abfe" />
+    <link rel="stylesheet" href="welcome.css?v=d3ca3243c9d8" />
+    <link rel="stylesheet" href="editorial.css?v=41760ab2040d" />
+    <link rel="stylesheet" href="welcome-scroll.css?v=0e42b7b174f8" />
+    <link rel="stylesheet" href="dark.css?v=2074d33c7005" />
+    <link rel="stylesheet" href="curated.css?v=0fbfa3ba92b0" />
+    <link rel="stylesheet" href="curated-details.css?v=62d80fe65792" />
+    <script defer src="license.js?v=09cf74671ed2"></script>
+    <script defer src="devices.js?v=936718bdf1dc"></script>
+    <script defer src="welcome.js?v=acaeec5e5e9e"></script>
+    <script defer src="scroll-rail.js?v=4e6d7b84411e"></script>
+    <script defer src="catalog-originals.js?v=7faa7d1993c8"></script>
+    <script defer src="catalog-v23.js?v=8163ecc7f1f8"></script>
+    <script defer src="media-versions.js?v=eb29dcc707b3"></script>
+    <script defer src="motion.js?v=cbc4072df29a"></script>
+    <script defer src="motion-loader.js?v=f39f0a2085bc"></script>
+    <script defer src="bundles.js?v=b420e32c8136"></script>
+    <script defer src="filters.js?v=60cda0c05dfb"></script>
+    <script defer src="interaction-loader.js?v=2b1cdb9e9f21"></script>
+    <script defer src="explore.js?v=4e9a58e9a1f1"></script>
+    <script defer src="app.js?v=f218a6eba69d"></script>
+    <script defer src="detail-enhancements.js?v=af5cff7173d6"></script>
+  </head>
+  <body class="is-welcome">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <a class="wordmark" href="#home" aria-label="Framekit home"
+        ><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>framekit</a
+      >
+      <div
+        id="browse-search-slot"
+        class="browse-search-slot"
+        role="search"
+        aria-label="Search library"
+      ></div>
+      <div class="header-actions">
+        <button
+          id="welcome-search"
+          aria-label="Search the library"
+          title="Search the library (⌘K)"
+          aria-keyshortcuts="Meta+k Control+k /"
+        >
+          <span data-icon="search"></span>
+        </button>
+        <button class="website-menu-toggle" aria-expanded="false" aria-controls="website-menu">
+          Menu <span data-icon="menu"></span>
+        </button>
+        <button class="saved-nav" data-saved-entry aria-label="Saved">
+          <span data-icon="bookmark"></span><span class="saved-label">Saved</span
+          ><span id="saved-count" class="saved-count" hidden>0</span>
+        </button>
+        <button
+          class="header-help"
+          data-action="how"
+          aria-label="How Framekit works"
+          title="How Framekit works"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.6 8.9a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 2-2.5 3.8M12 16.7h.01" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav id="website-menu" class="website-menu" aria-label="Browse Framekit" hidden>
+      <a href="#whats-inside" data-intro-section>Inside the library <span>Overview ↗</span></a>
+      <a href="#about-framekit" data-intro-section>About Framekit <span>Introduction ↗</span></a>
+      <a href="#how-it-works" data-intro-section>How it works <span>Explore the workflow ↗</span></a>
+      <button data-view="all">Originals <span id="original-total">Editable templates ↗</span></button>
+      <a href="#interactions" data-browse-section="interactions"
+        >Interactions <span>Live examples ↗</span></a
+      >
+      <button data-view="collections">Collections <span>Grouped by style ↗</span></button>
+      <button data-saved-entry>Saved <span>For later ↗</span></button>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section id="welcome" aria-labelledby="welcome-title">
+        <div id="about-framekit" class="welcome-hero content-wrap">
+          <h1 id="welcome-title" data-welcome-reveal style="--reveal-order: 1">
+            Motion design <span>library</span>
+          </h1>
+          <p class="welcome-lede" data-welcome-reveal style="--reveal-order: 2">
+            Edit a short film, try a live interaction and take the source with you.
+          </p>
+          <div class="welcome-actions" data-welcome-reveal style="--reveal-order: 3">
+            <a class="welcome-button" href="#originals">Browse the films</a
+            ><a class="welcome-text-link" href="#interactions"
+              >Try an interaction <span aria-hidden="true">›</span></a
+            >
+          </div>
+        </div>
+        <div
+          class="welcome-showcase content-wrap"
+          data-welcome-stage
+          aria-label="Featured Framekit Originals"
+        >
+          <div class="welcome-player">
+            <div class="welcome-player-bar">
+              <button
+                type="button"
+                class="welcome-motion-toggle"
+                data-welcome-motion
+                aria-pressed="false"
+                aria-label="Pause preview"
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="pause-icon" d="M4 3h4v14H4zm8 0h4v14h-4z" />
+                  <path class="play-icon" d="M4 2l14 8-14 8z" />
+                </svg>
+              </button>
+              <span>Framekit Originals</span>
+              <a id="welcome-customize" href="#template/vessel-fragrance"
+                >Customize <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <a
+              href="#template/vessel-fragrance"
+              id="welcome-film-link"
+              aria-label="Customize Vessel Fragrance"
+              ><video
+                id="welcome-film"
+                poster="media/vessel-fragrance.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Vessel Fragrance original film preview"
+              ></video
+            ></a>
+          </div>
+          <div class="welcome-film-picker" role="group" aria-label="Choose a featured original">
+            <button type="button" data-welcome-film="vessel-fragrance" aria-pressed="true">
+              <img src="media/vessel-fragrance.webp" width="64" height="40" alt="" /><span
+                >Vessel Fragrance</span
+              ></button
+            ><button type="button" data-welcome-film="prism-material" aria-pressed="false">
+              <img src="media/prism-material.webp" width="64" height="40" alt="" /><span
+                >Prism Material</span
+              ></button
+            ><button type="button" data-welcome-film="edition-reel" aria-pressed="false">
+              <img src="media/edition-reel.webp" width="64" height="40" alt="" /><span
+                >Edition Reel</span
+              >
+            </button>
+          </div>
+        </div>
+        <section class="welcome-collection" id="whats-inside" aria-labelledby="welcome-collection-title">
+          <div class="content-wrap">
+            <div class="welcome-section-head" data-welcome-reveal>
+              <h2 id="welcome-collection-title">Browse by collection</h2>
+              <a class="welcome-text-link" href="#library"
+                >Explore everything <span aria-hidden="true">›</span></a
+              >
+            </div>
+            <div class="welcome-path-grid">
+              <a
+                class="welcome-path welcome-path--originals"
+                href="#originals"
+                data-welcome-reveal
+                style="--reveal-order: 1"
+                ><div class="welcome-path-copy">
+                  <span>ORIGINALS · <b data-welcome-count="originals">9</b> FILMS</span>
+                  <h3>Editable films</h3>
+                  <p>Change the copy and colors, then download the source.</p>
+                </div>
+                <div class="welcome-path-art">
+                  <img
+                    src="media/prism-material.webp"
+                    loading="lazy"
+                    width="960"
+                    height="540"
+                    alt="Prism Material original film"
+                  />
+                </div>
+                <span class="welcome-card-plus" aria-hidden="true">↗</span></a
+              >
+              <a
+                class="welcome-path welcome-path--interactions"
+                href="#interactions"
+                data-welcome-reveal
+                style="--reveal-order: 2"
+                ><div class="welcome-path-copy">
+                  <span>INTERACTIONS · <b data-welcome-count="studies">20</b> STUDIES</span>
+                  <h3>Live interactions</h3>
+                  <p>Try each gesture and download the working code.</p>
+                </div>
+                <div class="welcome-path-art welcome-path-art--devices">
+                  <span data-welcome-device="Card stack"></span
+                  ><span data-welcome-device="Liquid glass"></span>
+                </div>
+                <span class="welcome-card-plus" aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </section>
+        <section class="welcome-live content-wrap" aria-labelledby="welcome-live-title">
+          <div class="welcome-live-copy" data-welcome-reveal>
+            <p class="welcome-eyebrow">INTERACTIONS</p>
+            <h2 id="welcome-live-title">Try a live example</h2>
+            <p>Drag a card or choose another example below.</p>
+            <div class="welcome-demo-picker" role="group" aria-label="Choose a live interaction">
+              <button type="button" data-welcome-study="stack" aria-pressed="true">Card stack</button
+              ><button type="button" data-welcome-study="tabs" aria-pressed="false">Navigation</button
+              ><button type="button" data-welcome-study="theme" aria-pressed="false">
+                Day &amp; night
+              </button>
+            </div>
+            <a class="welcome-text-link" href="#interactions"
+              >Explore all studies <span aria-hidden="true">›</span></a
+            >
+          </div>
+          <div class="welcome-live-stage" data-welcome-reveal style="--reveal-order: 1">
+            <div id="welcome-live-preview" aria-label="Live card stack study">
+              <button type="button" data-welcome-start>
+                Load interactive preview <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p id="welcome-live-hint" role="status">Swipe, or choose Next destination.</p>
+            <span class="welcome-live-badge"><i></i> LIVE PREVIEW</span>
+          </div>
+        </section>
+        <section class="welcome-how" id="how-it-works" aria-labelledby="welcome-how-title">
+          <div class="content-wrap">
+            <div class="welcome-section-head" data-welcome-reveal>
+              <h2 id="welcome-how-title">How to use Framekit</h2>
+            </div>
+            <div class="welcome-step-grid">
+              <article data-welcome-reveal>
+                <div class="welcome-step-art welcome-step-art--film" aria-hidden="true">
+                  <img
+                    src="media/prism-material.webp"
+                    loading="lazy"
+                    width="960"
+                    height="540"
+                    alt=""
+                  /><span class="welcome-step-play">▷</span>
+                </div>
+                <span class="welcome-step-number">01</span>
+                <h3>Save a reference</h3>
+                <p>Bookmark a film to revisit it later.</p>
+                <a class="welcome-text-link" href="#library"
+                  >Browse films <span aria-hidden="true">›</span></a
+                >
+              </article>
+              <article data-welcome-reveal style="--reveal-order: 1">
+                <div class="welcome-step-art welcome-step-art--edit" aria-hidden="true">
+                  <span class="welcome-edit-label">YOUR ORIGINAL</span><strong>Your brand.</strong
+                  ><span class="welcome-edit-rule"></span>
+                  <div class="welcome-edit-swatches"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <span class="welcome-step-number">02</span>
+                <h3>Edit an Original</h3>
+                <p>Preview your text and color changes as you edit.</p>
+                <a class="welcome-text-link" href="#originals"
+                  >Edit template <span aria-hidden="true">›</span></a
+                >
+              </article>
+              <article data-welcome-reveal style="--reveal-order: 2">
+                <div class="welcome-step-art welcome-step-art--files" aria-hidden="true">
+                  <span><i>⌘</i> index.html</span><span><i>≡</i> PROMPT.md</span
+                  ><span><i>↗</i> render.mjs</span>
+                </div>
+                <span class="welcome-step-number">03</span>
+                <h3>Download the files</h3>
+                <p>Get the source and a brief for Claude or Codex.</p>
+                <a class="welcome-text-link" href="#interactions"
+                  >Get a study <span aria-hidden="true">›</span></a
+                >
+              </article>
+            </div>
+            <p class="welcome-workflow-note" data-welcome-reveal>
+              Editable downloads come with Originals and interaction studies.
+            </p>
+            <details class="welcome-brief-disclosure" data-welcome-reveal>
+              <summary>Start with a brief <span aria-hidden="true">+</span></summary>
+              <div class="welcome-brief">
+                <div class="welcome-brief-toolbar">
+                  <span>YOUR NEXT PROJECT</span>
+                  <div role="group" aria-label="Brief coding agent">
+                    <button type="button" data-welcome-agent="Claude" aria-pressed="true">Claude</button
+                    ><button type="button" data-welcome-agent="Codex" aria-pressed="false">Codex</button>
+                  </div>
+                </div>
+                <div class="welcome-brief-body">
+                  <h3>Your idea. A little further.</h3>
+                  <p id="welcome-brief-text">
+                    Claude, adapt the attached Framekit card-stack study into a reading list. Keep the
+                    swipe, spring, and depth. Use my titles and colors. Support keyboard input and
+                    reduced motion.
+                  </p>
+                </div>
+                <div class="welcome-brief-footer">
+                  <span>Bring the source, too.</span
+                  ><button type="button" id="welcome-copy-brief">Copy brief</button>
+                </div>
+                <p id="welcome-copy-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="welcome-faq content-wrap" id="questions" aria-labelledby="welcome-faq-title">
+          <h2 id="welcome-faq-title" data-welcome-reveal>Questions</h2>
+          <div class="welcome-faq-list" data-welcome-reveal style="--reveal-order: 1">
+            <details>
+              <summary>What can I download? <span>+</span></summary>
+              <p>
+                Originals include editable animation, a brief, and export instructions. Interaction
+                studies include standalone HTML, CSS, and JavaScript. Each item lists its files.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need an AI account? <span>+</span></summary>
+              <p>
+                No. Explore and customize in your browser. Bring source to Claude, Codex, or your editor
+                when you want to build further.
+              </p>
+            </details>
+            <details>
+              <summary>Where are my saved ideas? <span>+</span></summary>
+              <p>
+                In this browser, on this device. There’s no account or cross-device sync. Download the
+                source to keep it elsewhere.
+              </p>
+            </details>
+            <details>
+              <summary>Who made the work? <span>+</span></summary>
+              <p>
+                Framekit Originals and interaction studies are distributed under the MIT License. The 3D
+                templates include Three.js and its MIT notice.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section class="welcome-last">
+          <div class="content-wrap" data-welcome-reveal>
+            <span class="welcome-last-icon" aria-hidden="true">✳</span>
+            <h2>Browse all films</h2>
+            <a class="welcome-button" href="#library">Explore Framekit</a
+            ><span class="welcome-last-note">No account needed.</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="hero content-wrap" id="home">
+        <div class="hero-copy"><h1>Library</h1></div>
+      </section>
+
+      <div class="browse-bar content-wrap">
+        <div class="browse-hub" id="browse">
+          <div class="browse-surface-tabs" role="group" aria-label="Browse the library">
+            <button data-surface="templates" class="selected" aria-pressed="true">
+              Originals <span id="motion-total"></span></button
+            ><button data-surface="interactions" aria-pressed="false">
+              Interactions <span>20</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="saved-hub" class="saved-hub" hidden>
+          <div class="browse-surface-tabs" role="group" aria-label="Saved library">
+            <button data-saved-surface="templates" aria-pressed="false">
+              Originals <span id="saved-originals-count">0</span>
+            </button>
+          </div>
+          <a href="#originals">Browse all <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="browse-controls"><div id="browse-filter-slot" class="browse-filter-slot"></div></div>
+      </div>
+
+      <section
+        id="explore-browser"
+        class="content-wrap"
+        aria-label="Explore motion by pattern, gesture, and effect"
+      ></section>
+      <section
+        id="interactions"
+        class="content-wrap"
+        aria-label="Interactive motion studies"
+        hidden
+      ></section>
+
+      <section
+        class="library content-wrap"
+        id="library"
+        data-view="all"
+        aria-labelledby="library-title"
+        hidden
+      >
+        <div class="library-heading">
+          <div>
+            <div class="section-label" id="view-eyebrow">THE MOTION LIBRARY</div>
+            <h2 id="library-title">Originals</h2>
+          </div>
+        </div>
+        <div id="collection-grid" class="collection-grid" hidden></div>
+        <div class="library-toolbar">
+          <label class="search-field"
+            ><span data-icon="search"></span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search templates"
+              aria-label="Search templates"
+            /><kbd>/</kbd></label
+          >
+          <div class="browse-tools">
+            <button
+              id="filter-toggle"
+              class="filter-toggle"
+              aria-expanded="false"
+              aria-controls="filter-panel"
+            >
+              <span data-icon="sliders"></span>Filters<span id="filter-count" hidden></span>
+            </button>
+          </div>
+        </div>
+        <div id="filter-panel" class="filter-panel" hidden>
+          <div class="filter-collection-row">
+            <div class="sort-wrap" id="original-scope-control">
+              <select id="original-scope" aria-label="Original collection">
+                <option value="films">Selected films</option>
+                <option value="all">All originals</option></select
+              ><span aria-hidden="true">⌄</span>
+            </div>
+            <button class="collection-shortcut" data-view="collections">
+              Collections <span>↗</span>
+            </button>
+          </div>
+          <div
+            class="category-tabs"
+            role="group"
+            aria-label="Template category"
+            id="category-tabs"
+          ></div>
+          <div class="contains-row">
+            <span>Visuals</span>
+            <div id="content-filters" role="group" aria-label="Filter by visual content"></div>
+            <button id="clear-content" hidden>Clear all</button>
+          </div>
+          <div class="result-options">
+            <div class="sort-wrap">
+              <label for="format-filter">Best for</label
+              ><select id="format-filter">
+                <option value="all">Any format</option>
+                <option value="16:9">Landscape</option>
+                <option value="9:16">Vertical</option>
+                <option value="1:1">Square</option></select
+              ><span>⌄</span>
+            </div>
+            <div class="sort-wrap">
+              <label for="sort">Sort</label
+              ><select id="sort">
+                <option value="curated">Curated</option>
+                <option value="newest">New first</option>
+                <option value="name">A–Z</option></select
+              ><span>⌄</span>
+            </div>
+          </div>
+          <div class="preview-preference">
+            <button id="motion-toggle" class="motion-toggle" aria-pressed="true">
+              <span data-icon="motion"></span><span>Hover previews on</span>
+            </button>
+          </div>
+        </div>
+        <div class="results-bar"><span id="result-count" role="status" aria-live="polite"></span></div>
+        <div class="template-grid" id="template-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span data-icon="search"></span>
+          <h3>No templates found.</h3>
+          <p>Try another search or clear your filters.</p>
+          <button class="button button-dark" data-action="reset">
+            Show all templates <span>↗</span>
+          </button>
+        </div>
+        <div class="library-end" id="library-end">
+          <span>Made to be made your own.</span
+          ><button class="text-link" data-action="how">How it works ↗</button>
+        </div>
+      </section>
+
+      <section
+        class="motion-inspiration content-wrap"
+        id="inspiration"
+        aria-labelledby="inspiration-title"
+        hidden
+      ></section>
+
+      <footer class="footer content-wrap">
+        <div>
+          <a class="wordmark" href="#home"
+            ><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>framekit</a
+          >
+        </div>
+        <div class="footer-links">
+          <button data-action="about">About</button><button data-action="license">License</button
+          ><button type="button" data-action="back-to-top">Back to top ↑</button>
+        </div>
+      </footer>
+    </main>
+
+    <dialog id="template-dialog" class="template-dialog" aria-labelledby="detail-title">
+      <div class="dialog-shell">
+        <div class="dialog-top">
+          <a class="wordmark small" href="#" data-action="close"
+            ><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>framekit</a
+          >
+          <div>
+            <span id="detail-category"></span
+            ><button class="icon-button close-dialog" aria-label="Close template" data-action="close">
+              <span data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+        <div class="detail-layout">
+          <div class="detail-preview-column">
+            <div class="detail-canvas-wrap">
+              <canvas
+                id="detail-canvas"
+                width="960"
+                height="540"
+                aria-label="Customized animation preview"
+                aria-describedby="detail-description"
+              ></canvas
+              ><button id="preview-play" class="preview-play" aria-label="Pause animation">
+                <span data-icon="pause"></span></button
+              ><span class="live-preview-tag"><span class="status-dot"></span>LIVE PREVIEW</span>
+            </div>
+            <div class="timeline-row">
+              <button id="timeline-play" class="icon-button" aria-label="Pause animation">
+                <span data-icon="pause"></span></button
+              ><input
+                id="timeline"
+                type="range"
+                min="0"
+                max="10"
+                step="0.01"
+                value="0"
+                aria-label="Animation timeline"
+              /><span id="timeline-time">0:00 / 0:08</span
+              ><button class="icon-button" id="restart-preview" aria-label="Restart animation">
+                <span data-icon="restart"></span>
+              </button>
+            </div>
+            <div class="beat-header">
+              <h3>The little details.</h3>
+              <span id="detail-specs"></span>
+            </div>
+            <div id="detail-beats" class="detail-beats"></div>
+            <div class="included-box">
+              <span data-icon="folder"></span>
+              <div>
+                <strong>A proper starting point, included.</strong>
+                <p>Editable animation · Agent brief · MP4 export script · MIT license</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-panel">
+            <div class="detail-title-row">
+              <span class="section-label">CUSTOMIZE</span
+              ><button class="save-detail icon-button" id="save-detail" aria-label="Save template">
+                <span data-icon="bookmark"></span>
+              </button>
+            </div>
+            <h2 id="detail-title"></h2>
+            <p id="detail-description"></p>
+            <div id="original-source-details"></div>
+            <details class="original-customize">
+              <summary>Edit template <span aria-hidden="true">+</span></summary>
+              <form id="customize-form">
+                <label
+                  >Brand<input
+                    id="product-input"
+                    name="product"
+                    maxlength="36"
+                    placeholder="Brand name"
+                    autocomplete="off" /></label
+                ><label
+                  >Message<input
+                    id="tagline-input"
+                    name="tagline"
+                    maxlength="72"
+                    placeholder="Your message"
+                /></label>
+                <div class="form-row">
+                  <fieldset class="color-fieldset">
+                    <legend>Accent color</legend>
+                    <div class="color-options" id="color-options"></div>
+                  </fieldset>
+                  <label class="aspect-label"
+                    >Format<select id="aspect-input" name="aspect">
+                      <option value="16:9">Landscape · 16:9</option>
+                      <option value="9:16">Vertical · 9:16</option>
+                      <option value="1:1">Square · 1:1</option>
+                    </select></label
+                  >
+                </div>
+              </form>
+            </details>
+            <details class="brief-disclosure">
+              <summary>Creative brief <span>+</span></summary>
+              <div class="agent-switch" role="group" aria-label="Your coding agent">
+                <button type="button" data-agent="Claude" class="selected"><span>✳</span> Claude</button
+                ><button type="button" data-agent="Codex"><span>⌘</span> Codex</button>
+              </div>
+              <div class="handoff-heading">
+                <h3>Prompt</h3>
+                <div class="brief-actions">
+                  <button class="text-link" id="refresh-brief" hidden>Refresh brief</button
+                  ><button class="text-link" id="copy-prompt">
+                    <span data-icon="copy"></span>Copy prompt
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="prompt-preview"
+                maxlength="100000"
+                aria-label="Creative brief for your coding agent"
+                spellcheck="false"
+              ></textarea>
+              <p id="brief-edit-note" class="brief-edit-note" hidden>
+                Your edits are kept. Refresh the brief to include your latest settings.
+              </p>
+            </details>
+            <button class="button button-dark download-button" id="download-kit">
+              <span data-icon="download"></span>Download source kit<span>↗</span>
+            </button>
+            <p class="download-note">Editable source · MIT license</p>
+            <details class="download-help">
+              <summary>How to export a video <span>+</span></summary>
+              <p>
+                Unzip and open index.html to preview. Give the folder to Claude or Codex. Follow
+                README.md to render an MP4.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
+      <button class="icon-button close-dialog" data-action="close-info" aria-label="Close information">
+        <span data-icon="close"></span>
+      </button>
+      <div id="info-content"></div>
+    </dialog>
+    <noscript
+      ><p style="padding: 24px; text-align: center">
+        Enable JavaScript to browse and personalize the original motion templates.
+      </p></noscript
+    >
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

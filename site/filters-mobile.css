@@ -1,0 +1,116 @@
+/* Touch Filters use a contained sheet; desktop retains the anchored popover. */
+.filter-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  background: #14142045;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  touch-action: none;
+}
+.filter-sheet-scrim[hidden] {
+  display: none;
+}
+body.filters-sheet-open {
+  overflow: hidden;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'],
+#inspiration .film-filter-panel.browse-filter-popover[data-filter-presentation='sheet'],
+#ui-libraries .uil-filter-panel.browse-filter-popover[data-filter-presentation='sheet'] {
+  padding: 0 16px max(18px, env(safe-area-inset-bottom));
+  border-radius: 26px;
+  background: #fbfbfd;
+  transform-origin: bottom center;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-top: 72px;
+  box-shadow: 0 18px 70px #10101b38;
+}
+.browse-filter-popover[data-filter-presentation='sheet'] .filter-popover-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -16px 14px;
+  padding: 14px 16px 8px 24px;
+  min-height: 68px;
+  background: #fbfbfdf5;
+  border-bottom: 1px solid #e4e4e9;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.browse-filter-popover[data-filter-presentation='sheet'] .filter-popover-heading::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 4px;
+  border-radius: 4px;
+  background: #c8c8ce;
+}
+.browse-filter-popover[data-filter-presentation='sheet'] .filter-popover-heading strong {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+}
+.browse-filter-popover[data-filter-presentation='sheet'] .filter-popover-done {
+  font-size: 15px;
+  min-height: 44px;
+  min-width: 60px;
+  padding: 10px 12px;
+  border-radius: 22px;
+  background: #007aff0a;
+}
+#inspiration .browse-filter-popover[data-filter-presentation='sheet'] [data-film-category],
+#ui-libraries .browse-filter-popover[data-filter-presentation='sheet'] [data-uil-filter],
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] .category-tab {
+  min-height: 48px;
+  font-size: 13px;
+  border-radius: 13px;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] #content-filters button {
+  min-height: 44px;
+  font-size: 12px;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] .sort-wrap select {
+  min-height: 44px;
+  font-size: 16px;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] .result-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] .result-options .sort-wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] .result-options .sort-wrap label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+#filter-panel.browse-filter-popover[data-filter-presentation='sheet'] .result-options select {
+  margin-left: auto;
+  max-width: 70%;
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-sheet-scrim {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .filter-sheet-scrim {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #14142075;
+  }
+  .browse-filter-popover[data-filter-presentation='sheet'] .filter-popover-heading {
+    background: #fbfbfd;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

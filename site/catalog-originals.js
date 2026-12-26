@@ -1,0 +1,162 @@
+/* Framekit originals kept from earlier editions: Prism Material, Edition Reel, and Daylight Calendar. */
+(function (global) {
+  const films = [
+    {
+      id: 'prism-material',
+      name: 'Prism Material',
+      category: 'Logo reveals',
+      family: 'filmPrismStudio',
+      brand: 'Prism',
+      color: '#A39378',
+      bg: '#F0F0EA',
+      headline: 'A different point of view.',
+      subline: 'Light. Surface. Possibility.',
+      description: 'Machined metal, sculptural type, and a new point of view.',
+      tags: ['Shapes', 'Luminous', '3D', 'Brand film'],
+      format: '16:9',
+      beats: [
+        {
+          time: 0,
+          title: 'Along the edge',
+          description: 'Studio light travels across a precisely rounded metal edge.',
+        },
+        {
+          time: 2.5,
+          title: 'Three into one',
+          description: 'Three machined ribbon components separate and settle into one sculpture.',
+        },
+        {
+          time: 6.5,
+          title: 'Type in space',
+          description: 'Your identity moves behind the sculpture as a second line passes in front.',
+        },
+        {
+          time: 9.4,
+          title: 'A closer perspective',
+          description: 'The camera moves through the sculpture’s open center.',
+        },
+        {
+          time: 12.5,
+          title: 'Leave a signature',
+          description: 'The object settles into a precise mark above your brand and message.',
+        },
+      ],
+      slug: 'prism-material',
+      duration: 16,
+      fps: 60,
+      featured: true,
+      isNew: false,
+      collection: 'Films',
+      poster: 'media/prism-material.jpg',
+      video: 'media/prism-material.mp4',
+    },
+    {
+      id: 'edition-reel',
+      name: 'Edition Reel',
+      category: 'Typography',
+      family: 'filmEditionCinema',
+      brand: 'Edition',
+      color: '#DC6246',
+      bg: '#EAE6DB',
+      headline: 'Ideas deserve to be seen.',
+      subline: 'Independent ideas. Lasting impressions.',
+      description: 'Letters become a moving type field, a printed edition, and a distinctive identity.',
+      tags: ['Kinetic type', 'Editorial', 'Shapes', 'Brand film'],
+      format: '16:9',
+      beats: [
+        {
+          time: 0,
+          title: 'Letters into rhythm',
+          description: 'Individual glyphs rotate and settle into the same word.',
+        },
+        {
+          time: 1.9,
+          title: 'A field of ideas',
+          description: 'The word expands into a scrolling field of type.',
+        },
+        {
+          time: 3.2,
+          title: 'From type to print',
+          description: 'The field contracts into a printed poster.',
+        },
+        {
+          time: 6.1,
+          title: 'An edition, in hand',
+          description: 'The same poster fans into a tactile print stack.',
+        },
+        {
+          time: 8.973,
+          title: 'The identity within',
+          description: 'The graphic and title lift away from the paper.',
+        },
+        {
+          time: 12,
+          title: 'A lasting impression',
+          description: 'The derived mark and title form the final identity.',
+        },
+      ],
+      slug: 'edition-reel',
+      duration: 13,
+      featured: true,
+      isNew: false,
+      collection: 'Films',
+      poster: 'media/edition-reel.jpg',
+      video: 'media/edition-reel.mp4',
+      fps: 60,
+    },
+    {
+      id: 'daylight-calendar',
+      name: 'Daylight Calendar',
+      family: 'filmDaylightCalendar',
+      category: 'App promos',
+      collection: 'Films',
+      brand: 'Daylight',
+      color: '#6488D2',
+      bg: '#F1F3F7',
+      headline: 'Make room for what matters.',
+      subline: 'Plans change. Keep your flow.',
+      description:
+        'A carefully composed week calendar, a meeting moved into place, and a quiet confirmation that everyone is up to date.',
+      tags: ['Product UI', 'Calendar', 'App promo', 'Minimal'],
+      topics: ['Product UI', 'App promo'],
+      format: '16:9',
+      duration: 14,
+      fps: 30,
+      featured: true,
+      isNew: false,
+      slug: 'daylight-calendar',
+      poster: 'media/daylight-calendar.jpg',
+      video: 'media/daylight-calendar.mp4',
+      beats: [
+        {
+          time: 0,
+          title: 'A week with room',
+          description:
+            'A detailed Monday-first October 2026 calendar appears in a quiet silver workspace.',
+        },
+        {
+          time: 2.9,
+          title: 'Plans can move',
+          description: 'The Design critique card lifts from Tuesday afternoon.',
+        },
+        {
+          time: 3.4,
+          title: 'Find the right place',
+          description: 'A precise drag carries the meeting into Wednesday at 2:00 PM.',
+        },
+        {
+          time: 6.2,
+          title: 'Everyone updated',
+          description: 'The event settles and a compact confirmation marks the successful move.',
+        },
+        {
+          time: 9.5,
+          title: 'The useful details',
+          description: 'A clear event card shows the new time, attendees, and accepted invitations.',
+        },
+      ],
+    },
+  ];
+  global.FRAMEKIT_TEMPLATES = (global.FRAMEKIT_TEMPLATES || []).concat(films);
+  global.FRAMEKIT_FEATURE_FILMS = (global.FRAMEKIT_FEATURE_FILMS || []).concat(films);
+})(typeof window !== 'undefined' ? window : globalThis);

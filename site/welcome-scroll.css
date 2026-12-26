@@ -1,0 +1,48 @@
+/* Visible by default. Motion is enabled only after the observer is ready. */
+#welcome[data-welcome-scroll='on'] [data-welcome-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 70ms);
+}
+#welcome[data-welcome-scroll='on'] [data-welcome-reveal].is-welcome-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+#welcome[data-welcome-scroll='on'] [data-welcome-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+#welcome[data-welcome-scroll='on'] [data-welcome-stage] {
+  transform: perspective(1400px) translate3d(0, var(--welcome-stage-y, 0px), 0)
+    rotateX(var(--welcome-stage-tilt, 0deg)) scale(var(--welcome-stage-scale, 1));
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+@media (max-width: 700px) {
+  #welcome[data-welcome-scroll='on'] [data-welcome-reveal] {
+    transform: translate3d(0, 16px, 0);
+    transition-delay: calc(var(--reveal-order, 0) * 45ms);
+  }
+  #welcome[data-welcome-scroll='on'] [data-welcome-reveal].is-welcome-revealed,
+  #welcome[data-welcome-scroll='on'] [data-welcome-reveal]:focus-within {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #welcome[data-welcome-scroll='on'] [data-welcome-reveal],
+  #welcome[data-welcome-scroll='on'] [data-welcome-stage] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+@media (prefers-contrast: more) {
+  #welcome[data-welcome-scroll='on'] [data-welcome-reveal] {
+    opacity: 1;
+  }
+}

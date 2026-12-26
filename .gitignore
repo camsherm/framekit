@@ -1,0 +1,28 @@
+# Local settings and dependencies
+.env
+.env.*
+!.env.example
+.npmrc
+node_modules/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+.openai/
+.wrangler/
+.vercel/
+
+# Generated exports and test reports
+*.zip
+playwright-report/
+test-results/
+coverage/
+.framekit-export-*/

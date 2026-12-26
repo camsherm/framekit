@@ -1,0 +1,27 @@
+{
+  "name": "framekit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based motion design library with editable Canvas and Three.js films, interactive UI studies and offline source exports.",
+  "license": "MIT",
+  "keywords": [
+    "motion-design",
+    "animation",
+    "threejs",
+    "canvas",
+    "javascript",
+    "webgl",
+    "interaction-design",
+    "creative-coding",
+    "offline-first"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/library.test.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
